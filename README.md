@@ -1,0 +1,74 @@
+# East Africa vegetation-based EQI model code
+
+This repository contains the Python code used to fit the three XGBoost-SHAP
+models reported in the manuscript "Climate-linked productivity gains
+characterize vegetation-based ecological quality change in East Africa".
+
+The repository is intended to make the statistical modelling step reproducible.
+It does not redistribute the original MODIS, CHIRPS, ERA5, SoilGrids, SRTM or
+land-cover rasters, which are public third-party datasets cited in the
+manuscript.
+
+## Models
+
+- Model 1, spatial constraint model: response `Mean_EQI_2001_2020`.
+- Model 2, temporal trend association model: response `EQI_Sen_slope`.
+- Model 3, within-location annual anomaly model: response `EQI_anom`.
+
+The scripts assume that the three modelling tables have already been generated
+from the processed raster data:
+
+```text
+data_processed/modeling_tables/table_spatial_constraints.csv
+data_processed/modeling_tables/table_temporal_trends.csv
+data_processed/modeling_tables/table_temporal_anomalies_panel.csv
+```
+
+These tables should be placed under the same project directory as this README,
+or `PROJECT_ROOT` in `scripts/config.py` should be edited to point to their
+location.
+
+## Environment
+
+Install the Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run
+
+Run all three models:
+
+```bash
+python scripts/run_all_models.py
+```
+
+Or run each model separately:
+
+```bash
+python scripts/model1_spatial_constraints.py
+python scripts/model2_temporal_trends.py
+python scripts/model3_temporal_anomalies.py
+```
+
+Outputs are written to:
+
+```text
+outputs/model_outputs/
+```
+
+Each model writes a SHAP summary table containing feature name, mean absolute
+SHAP value, signed mean SHAP direction and percentage contribution.
+
+## Notes
+
+Model 2 excludes baseline EQI and baseline EQI-component variables to avoid
+circular model interpretation because FVC, LAI_norm and GPP_norm are components
+of the response index. Model 3 excludes engineered multiplicative interaction
+terms and uses current-year and one-year lagged climate anomalies plus static
+modifiers.
+
+## Licence
+
+The model code is released under the MIT License.
