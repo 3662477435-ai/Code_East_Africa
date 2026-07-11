@@ -1,8 +1,9 @@
 # East Africa vegetation-based EQI model code
 
 This repository contains the Python code used to fit the three XGBoost-SHAP
-models reported in the manuscript "Climate-linked productivity gains
-characterize vegetation-based ecological quality change in East Africa".
+models and the global environmental-similarity analysis reported in the
+manuscript "Productivity-linked vegetation gains in East African open ecosystems
+inform satellite-greening interpretation".
 
 The repository is intended to make the statistical modelling step reproducible.
 It does not redistribute the original MODIS, CHIRPS, ERA5, SoilGrids, SRTM or
@@ -14,6 +15,16 @@ manuscript.
 - Model 1, spatial constraint model: response `Mean_EQI_2001_2020`.
 - Model 2, temporal trend association model: response `EQI_Sen_slope`.
 - Model 3, within-location annual anomaly model: response `EQI_anom`.
+
+## Figure 8 global environmental similarity
+
+`scripts/figure8_global_transferability.js` is a Google Earth Engine JavaScript
+workflow for Figure 8. It defines East African water-limited shrubland, savanna
+and grassland as the reference domain, compares global open vegetation systems
+in a six-variable climate-productivity feature space, and exports a continuous
+environmental-similarity score plus screening classes. The similarity map is a
+bounded guide to where the East African interpretation can be tested. It is not
+a map of global EQI trends or a causal attribution map.
 
 The scripts assume that the three modelling tables have already been generated
 from the processed raster data:
