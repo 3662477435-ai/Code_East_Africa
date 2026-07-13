@@ -1,0 +1,4 @@
+Model 3 predictor specification,Predictor count,N unit-years,R2,RMSE,MAE,Validation
+Contemporaneous climate only,12,15660,0.15624082814784812,2.0978337714460062,1.5546480342454334,200 km spatial plus four-year temporal holdout
+Current plus one-year lag,18,14877,0.22878221548139366,2.0117302385159,1.506361143281245,200 km spatial plus four-year temporal holdout
+Current plus one- and two-year lags,24,14094,0.18543722458776934,2.05202934348642,1.5396603180263584,200 km spatial plus four-year temporal holdout

@@ -3,3 +3,4 @@
 .ipynb_checkpoints/
 outputs/model_outputs/*
 !outputs/model_outputs/.gitkeep
+!outputs/model_outputs/*.csv

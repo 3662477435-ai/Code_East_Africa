@@ -2,8 +2,8 @@
 
 This repository contains the Python code used to fit the three XGBoost-SHAP
 models and the global environmental-similarity analysis reported in the
-manuscript "Productivity-linked vegetation gains in East African open ecosystems
-inform satellite-greening interpretation".
+manuscript "Productivity-associated vegetation change in East African open
+ecosystems informs interpretation of satellite greening".
 
 The repository is intended to make the statistical modelling step reproducible.
 It does not redistribute the original MODIS, CHIRPS, ERA5, SoilGrids, SRTM or
@@ -38,6 +38,18 @@ data_processed/modeling_tables/table_temporal_anomalies_panel.csv
 These tables should be placed under the same project directory as this README,
 or `PROJECT_ROOT` in `scripts/config.py` should be edited to point to their
 location.
+
+## Robustness and validation sensitivities
+
+- `scripts/model3_spatiotemporal_sensitivity.py` evaluates the anomaly model
+  under simultaneous 200 km spatial and contiguous four-year temporal holdout,
+  and compares 0-, 1-, and 2-year climate-memory specifications.
+- `scripts/eqi_scale_threshold_sensitivity.py` repeats trend detection after
+  5 km Africa Albers resampling and tests the near-stable threshold.
+
+The corresponding modelling tables and compact source-data tables are included
+in this repository. The large annual raster stack is regenerated from the
+public source products listed in the manuscript.
 
 ## Environment
 
