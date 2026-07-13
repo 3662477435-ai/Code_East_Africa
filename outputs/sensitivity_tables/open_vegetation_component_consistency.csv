@@ -1,0 +1,4 @@
+﻿Domain,Component,Slope-map Spearman rho,Improvement Jaccard,Degradation Jaccard
+2001 baseline open vegetation,FVC,0.7278701308643006,0.2481727268864116,0.11821724594963502
+2001 baseline open vegetation,LAI_norm,0.8164649296228341,0.2521810631425766,0.4121997004114602
+2001 baseline open vegetation,GPP_norm,0.8551471868425058,0.7084793153889998,0.4193676412223839

@@ -42,10 +42,18 @@ location.
 ## Robustness and validation sensitivities
 
 - `scripts/model3_spatiotemporal_sensitivity.py` evaluates the anomaly model
-  under simultaneous 200 km spatial and contiguous four-year temporal holdout,
-  and compares 0-, 1-, and 2-year climate-memory specifications.
+  under simultaneous 200 km spatial and contiguous temporal holdout. It compares
+  0-, 1-, and 2-year climate-memory specifications on their shared 2003-2020
+  unit-year sample and exports pooled plus fold-level metrics. This is a
+  leave-time-block-out diagnostic, not a forward-chaining forecast test.
 - `scripts/eqi_scale_threshold_sensitivity.py` repeats trend detection after
   5 km Africa Albers resampling and tests the near-stable threshold.
+- `scripts/open_vegetation_domain_sensitivity.py` reports geodesic-area-weighted
+  trend shares for a fixed 2001 shrubland/savanna/grassland domain and for a
+  persistent-open-vegetation sensitivity domain.
+- `scripts/annual_ndvi_input_screen.py` records the annual NDVI physical-range
+  screen. It cannot reconstruct MOD13 observation-level QA filtering because the
+  supplied annual rasters do not retain the original QA bit fields.
 
 The corresponding modelling tables and compact source-data tables are included
 in this repository. The large annual raster stack is regenerated from the
